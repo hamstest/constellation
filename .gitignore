@@ -1,0 +1,5 @@
+.constellation/
+.testbin/
+.gocache/
+.gotmp/
+docs-local/

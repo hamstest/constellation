@@ -1,0 +1,2 @@
+*.go text eol=lf
+*.golden.md text eol=lf

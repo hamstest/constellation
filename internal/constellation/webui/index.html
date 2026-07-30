@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>constellation</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<!-- ナビ項目とモバイルドロワーは shell.js の同じ Preact コンポーネントから描く。 -->
+<div id="navigation-root"></div>
+<div class="app-frame">
+  <header class="top">
+    <div id="header-root"></div>
+    <span id="system-health" class="system-health state-degraded">状態を確認中</span>
+    <span id="live" class="live" title="ライブ更新">●</span>
+  </header>
+
+  <main id="view" aria-live="polite">
+    <div class="skeleton-state" aria-label="読み込み中"><span></span><span></span><span></span></div>
+  </main>
+</div>
+
+<dialog id="modal"></dialog>
+
+<details class="diagnostics">
+  <summary>診断</summary>
+  <section class="log" aria-label="実行ログ">
+    <h2>警告（component / code）</h2>
+    <pre id="warning-log"></pre>
+    <h2>ログ</h2>
+    <pre id="log"></pre>
+  </section>
+</details>
+
+<!-- ビルドツール無し・外部参照なし。Preact 領域はルータから要求時に ESM を読む。 -->
+<script src="/core.js"></script>
+<script src="/views/knowledge.js"></script>
+<script src="/views/agents.js"></script>
+<script src="/views/repos.js"></script>
+<script src="/views/settings.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
