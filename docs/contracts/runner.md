@@ -29,7 +29,7 @@ worker に constellation の operator ツールを配線しないことは、プ
 - `sections.json` — 出力契約セクションの抽出結果(構造化 JSON)。**抽出まで**が runner の責務で、分流状態は持たない(分流は constellation)。抽出元は優先順に workspace の `.constellation/result.json` → 最終メッセージの ```json result フェンス → Markdown 見出し(互換)。採用経路は manifest に `result_source` として記録(design-round-b2(ローカル設計記録))
 - `status`: running | succeeded | failed | blocked | cancelled | **invalid_output**(構造出力が schema 不正かつ見出し抽出も全欠落 — 2026-07-27 追加)。blocked には理由と解決の選択肢(2〜3+推奨)を含める — 出力契約でエージェントに要求する
 
-## アダプタ実測ノウハウ(旧 akasha-system から移植)
+## アダプタ実測ノウハウ
 
 - codex: MCP 呼び出しは `-c mcp_servers.<name>.default_tools_approval_mode="approve"` が必須(`auto` は自動承認ではない。`approval_policy=never` 単独も不可)
 - claude headless(`-p`): MCP ツールは `--allowedTools` の明示が必要
