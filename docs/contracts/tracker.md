@@ -42,7 +42,7 @@ links:                    # 解釈しない文字列(tolerant reader)
 
 - `track new [--kind request|issue|bug](既定 request) [--title] [--project] [--level] [--backlog] [--knowledge <name,...>]` — 起票(draft)。本文テンプレート(3 セクション)を生成。糖衣: `track issue new` / `track bug new`
 - `track list` に `--kind` フィルタ。他の全動詞(approve/start/accept/cancel/link/edit/knowledge/show)は kind 共通
-- `track knowledge <id> --add <name> | --remove <name>` — 明示指定知識の編集(供給経路 2 — [design-knowledge-v2.md](../design-knowledge-v2.md)。tracker は名前を不透明に保持するだけで store を知らない)
+- `track knowledge <id> --add <name> | --remove <name>` — 明示指定知識の編集(供給経路 2 — design-knowledge-v2(ローカル設計記録)。tracker は名前を不透明に保持するだけで store を知らない)
 - `track approve <id>` / `track start <id>` / `track accept <id>` / `track cancel <id>` — 状態遷移(不正遷移は拒否)
 - `track link <id> --change|--run|--issue|--parent|--depends-on <ref>` — 参照の追加(文字列として保存)
 - `track edit <id>` — 本文の編集(エディタ起動または stdin)

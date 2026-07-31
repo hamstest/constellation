@@ -1,4 +1,4 @@
-# forge 契約 v1.0(C0)
+# forge 契約 v1.0
 
 git リポジトリに Change / レビュー / submit を加えるサーバレス拡張(Issue/Bug は 2026-07-27 に tracker へ一元化 — design-workitem-unification(ローカル設計記録))。すべての状態を対象リポジトリ内(`refs/constellation/*`)に持ち、単体で人間だけのレビューフロー管理にも使える。他コンポーネントを知らない。
 
@@ -37,7 +37,7 @@ refs/constellation/bugs/<n>            # (同上)
 
 ## submit 規則(config 内のデータ)
 
-保護水準 → 必要条件の表。形式は v3(`{require, verify}` — [design-submit-rules-v3.md](../design-submit-rules-v3.md))**のみ**: (verify=true なら現行 ps の verify green)∧ require の**全 kind** に現行 ps の pass。既定: `S` = require[human, operator, agent]、`A` = require[operator, agent]、`B` = require[agent]、`C` = require[](いずれも verify=true)。pass の記録順序は問わない(agent → operator → human の確認順序は cst 側の演出責務)。旧形式(`review_kinds` / `human_review` / v2 の `final` / `checks`)は**キーが存在する時点で(null でも)エラー**とし、`forge config set submit_rules` での移行を案内する(旧形式互換読みは 2026-07-29 の R1 および v3 裁定で終了)。判定はレビュー記録の kind を見る。**forge は自分の meta 内のデータだけで判定する**(tracker 等を参照しない。level は Change 作成時に呼び出し側が複写する)。
+保護水準 → 必要条件の表。形式は v3(`{require, verify}` — design-submit-rules-v3(ローカル設計記録))**のみ**: (verify=true なら現行 ps の verify green)∧ require の**全 kind** に現行 ps の pass。既定: `S` = require[human, operator, agent]、`A` = require[operator, agent]、`B` = require[agent]、`C` = require[](いずれも verify=true)。pass の記録順序は問わない(agent → operator → human の確認順序は cst 側の演出責務)。旧形式(`review_kinds` / `human_review` / v2 の `final` / `checks`)は**キーが存在する時点で(null でも)エラー**とし、`forge config set submit_rules` での移行を案内する(旧形式互換読みは 2026-07-29 の R1 および v3 裁定で終了)。判定はレビュー記録の kind を見る。**forge は自分の meta 内のデータだけで判定する**(tracker 等を参照しない。level は Change 作成時に呼び出し側が複写する)。
 
 ## 不変条件
 

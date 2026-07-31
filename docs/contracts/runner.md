@@ -1,4 +1,4 @@
-# runner 契約 v1.0(C0)
+# runner 契約 v1.0
 
 エージェント実行装置。契約(入力)と workspace を受け取り、モデル CLI を起動・監視・記録・回収する。依存は store への一方向ソフト依存のみ(不在なら注入なしで劣化動作)。tracker・forge には触れない — worktree の貸与や Change の作成は上位(constellation または人間)が run の前後に行う。単体では cwd+プロンプトファイルで実行ラッパーとして完結する。
 
@@ -9,7 +9,7 @@
 - `env_allowlist` — 環境変数の受け渡し制御(秘密情報の遮断)
 - `mcp_servers`: 汎用配線(コマンド+引数の列)。`know mcp` もここに書けるが、runner は store を特別扱いしない
 - `knowledge`: `know select` への基本引数(store の場所等)。指定時のみ store を呼ぶ(store 不在は警告+注入なし)
-- `knowledge_base`: 基礎知識のエントリ名の列(供給経路 3 — [design-knowledge-v2.md](../design-knowledge-v2.md)。旧ロール別基礎知識の後継。select へ `--base` として渡る)
+- `knowledge_base`: 基礎知識のエントリ名の列(供給経路 3 — design-knowledge-v2(ローカル設計記録)。旧ロール別基礎知識の後継。select へ `--base` として渡る)
 - `output_contract`: REPORT セクション構成。既定: `要約 / 判断と理由 / 受入条件との対応 / 次への注意 / 発見した問題 / 発見したバグ`
 
 worker に constellation の operator ツールを配線しないことは、プロファイルの `mcp_servers` / 権限設定で保証する(権限表は architecture §3)。

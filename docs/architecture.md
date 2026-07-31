@@ -6,7 +6,7 @@
 
 ```
 フロントエンド(交換可能・ロジックゼロ)
-  ターミナル CLI / operator SKILL・MCP / WebUI(後日)
+  ターミナル CLI / operator SKILL・MCP / WebUI
         │ 同一の制御面(動詞)
 constellation(conductor エンジン。ドメイン横断の読み書きが許される唯一の場所)
   ├ 読み: inbox / status / metrics
@@ -49,11 +49,11 @@ tracker    forge      runner ──→ store
 | 起票(track new — kind 問わず) | ○ | ○ | ○ | ○(分流) |
 | 実行承認(approve: draft→ready) | ○ | ○ | × | × |
 | レビュー記録(review) | ○(kind=human) | ○(kind=operator) | × | ○(kind=agent のみ) |
-| submit(マージ承認) | ○ | ○ | × | submit_rules が許す水準のみ自動(v3 既定: S=require[human,operator,agent] / A=require[operator,agent] / B=require[agent] / C=require[] — いずれも verify=true。[design-submit-rules-v3.md](design-submit-rules-v3.md)) |
+| submit(マージ承認) | ○ | ○ | × | submit_rules が許す水準のみ自動(v3 既定: S=require[human,operator,agent] / A=require[operator,agent] / B=require[agent] / C=require[] — いずれも verify=true。design-submit-rules-v3(ローカル設計記録)) |
 | 受入(accept: →done) | ○ | ○ | × | 受入条件が機械的に全充足の場合のみ |
 | cancel / blocked 解消(resolve) | ○ | ○ | × | × |
 
-worker への強制は runner の実行プロファイルで行う(operator ツールを配線しない)。この表は自己承認経路(作業者が自分の成果を承認する)の遮断が目的であり、C0 以降のすべての設計変更でこの性質を保存する。
+worker への強制は runner の実行プロファイルで行う(operator ツールを配線しない)。この表は自己承認経路(作業者が自分の成果を承認する)の遮断が目的であり、以後のすべての設計変更でこの性質を保存する。
 
 ## 4. 相互運用規約
 
@@ -70,12 +70,12 @@ worker への強制は runner の実行プロファイルで行う(operator ツ�
 ```
 ~/.constellation/               # 状態の親(場所は設定で変更可)
   tracker/                      # tracker home(git リポジトリ)
-    requests/T-XXXX.md
+    requests/T-XXXXXX.md        # ほか issues/ bugs/(同一構造)
   store/                        # 知識リポジトリ(git)
     entries/<name>/entry.md
   runs/<run-id>/                # runner 記録(manifest / input / output / sections …)
   profiles/<name>.json          # runner 実行プロファイル
-  config.yaml                   # constellation: 対象 repo 列挙・WIP・通知コマンド・照合表
+  config.json                   # constellation: 対象 repo 列挙・profiles 既定・WIP・通知コマンド・serve/terminal
   state/                        # constellation の分流台帳等(投影キャッシュは再生成可能)
 
 対象リポジトリ(任意の場所):

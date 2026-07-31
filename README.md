@@ -2,7 +2,7 @@
 
 AI エージェントに作業を委任して進めるための個人用タスク管理・開発基盤(v2.0)。人間は判断者(ゲート)、エージェントは作業者かつ CLI 経由の操作者。単体でも使える基底ツール群(tracker / forge / store)と実行装置(runner)を conductor(cst)が束ね、フロントエンド(CLI / WebUI / MCP)は交換可能な投影とする。
 
-**依頼を起票 → エージェントが実装 → 自動レビューで往復 → 人間/オーケストレーターが取り込みを承認**、の一周を照合表(reconcile)が自動で回す。C1〜C6 構築済み・全プロジェクト実運用中。
+**依頼を起票 → エージェントが実装 → 自動レビューで往復 → 人間/オーケストレーターが取り込みを承認**、の一周を照合表(reconcile)が自動で回す。
 
 ## コンポーネント
 
@@ -17,6 +17,8 @@ AI エージェントに作業を委任して進めるための個人用タス�
 基底 3 ツール(track / forge / know)は互いを知らず単体完結。cst だけがドメイン横断する(依存は一方向 DAG)。
 
 ## クイックスタート
+
+clone 後の初期セットアップは、対話モードのエージェントに `@docs/setup.md` を渡して実行させる(ビルド・config・プロファイル・forge init・動作確認までを対話で完遂する)。手動で行う場合:
 
 ```
 # ビルド(Go 1.26)
@@ -53,14 +55,9 @@ cst serve                         # http://127.0.0.1:9700(スマホは Tailscale
 
 現行仕様:
 
+- [docs/setup.md](docs/setup.md) — 初期セットアップ手順書(clone 後、`@docs/setup.md` としてエージェントに渡して実行させる)
+- [docs/orchestrator.md](docs/orchestrator.md) — オーケストレーター運用ガイド
 - [docs/requirements.md](docs/requirements.md) — 要求定義(課題・設計原則・作らないもの)
 - [docs/architecture.md](docs/architecture.md) — アーキテクチャ(コンポーネント・依存 DAG・権限表・相互運用規約)
 - [docs/contracts/](docs/contracts/) — コンポーネント契約(tracker / forge / store / runner / constellation)— **規範の正本**
 - [docs/usage.md](docs/usage.md) — 使い方ガイド(日常運用・トラブルシュート)
-- [docs/design-ui.md](docs/design-ui.md) — WebUI 規約(現行)
-- [docs/design-submit-rules-v3.md](docs/design-submit-rules-v3.md) — submit 規則 v3(4×4 必須チェック)
-- [docs/design-review-loop.md](docs/design-review-loop.md) — 自動レビュー・修正ループ
-- [docs/design-knowledge-v2.md](docs/design-knowledge-v2.md) — 知識供給(4 経路+検索エンジン)
-- [docs/design-terminal.md](docs/design-terminal.md) — Web ターミナル
-- [docs/design-dependency-policy.md](docs/design-dependency-policy.md) — 依存ポリシー(ライブラリ採用基準)
-- [docs/roadmap.md](docs/roadmap.md) — ロードマップ(C1〜C7 の進捗と残件)

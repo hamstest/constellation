@@ -1,4 +1,4 @@
-# constellation(conductor)契約 v1.0(C0)
+# constellation(conductor)契約 v1.0
 
 ドメイン横断の読み書きが許される唯一のコンポーネント。CLI 中核+serve(任意)で構成し、フロントエンド(ターミナル / operator SKILL・MCP / WebUI)は同一動詞の投影としてロジックを持たない。tracker / forge / runner へ一方向に依存する(基底の欠如は tolerant に扱う)。
 
@@ -27,7 +27,7 @@
 | 6 | run blocked / failed | inbox(選択肢付き。failed は「resume で再開」を合成) |
 | 7 | sections.json に未分流の収穫 | 分流起票(track issue/bug new --backlog)+台帳記録 |
 | 8 | merged / abandoned な Change のブランチ worktree が残存 | `forge return`(貸与の返却) |
-| 9 | change open・レベルの submit_rules.require に agent を含む・現 ps に agent レビュー未実施・レビュー run 非実行中・ループ上限内 | レビュー worker 起動(read-only・自己レビュー遮断。[design-review-loop.md](../design-review-loop.md)・[design-submit-rules-v3.md](../design-submit-rules-v3.md)) |
+| 9 | change open・レベルの submit_rules.require に agent を含む・現 ps に agent レビュー未実施・レビュー run 非実行中・ループ上限内 | レビュー worker 起動(read-only・自己レビュー遮断。design-review-loop・design-submit-rules-v3(ローカル設計記録)) |
 | 10 | 現 ps の agent レビューが needs_fix・元実装 run に session あり・修正 run 非実行中 | `runner resume <元run>`(所見追送 — 元エージェントの続きとして修正) |
 | 11 | agent レビュー回数がループ上限(既定 2)超過 | inbox「レビュー膠着」へエスカレーション |
 
@@ -42,10 +42,10 @@
 ## フロントエンド
 
 - **operator SKILL / MCP**: 対話エージェント(設計セッション・スマホの会話)から同一動詞を呼ぶ。起票〜設計〜承認の主要な入口。human セッション専用であり、worker には配線しない(runner プロファイルが保証)
-- **WebUI**(C6・必要画面のみ): serve の API を描画するだけ。diff レビュー・Board など視覚優位の画面から
+- **WebUI**(必要画面のみ): serve の API を描画するだけ。diff レビュー・Board など視覚優位の画面から
 
 ## e2e(完了条件)
 
 - reconcile dry-run のゴールデンテスト(fixtures → 予定アクション列の一致)
-- 実依頼 1 件の全自動一周(roadmap C5 の検証)
+- 実依頼 1 件の全自動一周
 - serve 停止時の全操作・基底欠如時の劣化動作・worker から承認動詞が呼べないこと

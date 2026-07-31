@@ -1,12 +1,10 @@
 # 使い方ガイド
 
-constellation の日常運用の手引き。概要と初期設定は [README](../README.md)、各コンポーネントの厳密な仕様は [contracts/](contracts/) を参照。
+constellation の日常運用の手引き。概要は [README](../README.md)、初期セットアップ(ビルド・config・プロファイル・forge init)は [setup.md](setup.md)、各コンポーネントの厳密な仕様は [contracts/](contracts/) を参照。
 
 ## 0. 前提
 
-- バイナリ: `go build -o .constellation/bin/ ./cmd/...` で `cst / track / forge / know / runner` が入る
-- 設定: `~/.constellation/config.json`(homes・repos・profiles・wip・terminal・serve)。検証は `cst config validate`、全体診断は `cst doctor`
-- 対象リポジトリは `forge init` 済みであること(Change・レビュー・submit 規則を in-repo ref に格納)
+- [setup.md](setup.md) のセットアップが完了していること(`cst doctor` が全行 healthy)
 
 ## 1. 基本の一周(依頼 → 実装 → レビュー → 取り込み → 受入)
 
@@ -34,15 +32,15 @@ cst reconcile --once                                                # 照合表�
 
 ## 3. WebUI(cst serve)
 
-`cst serve`(既定 127.0.0.1:9700)。領域: タスク管理(バックログ/ボード+詳細)・知識管理(エントリ/候補)・エージェント管理(run/プロファイル)・リポジトリ管理(change/worktree/設定)・ターミナル・設定。規約は [design-ui.md](design-ui.md)。
+`cst serve`(既定 127.0.0.1:9700)。領域: タスク管理(バックログ/ボード+詳細)・知識管理(エントリ/候補)・エージェント管理(run/プロファイル)・リポジトリ管理(change/worktree/設定)・ターミナル・設定。
 
 - ボードの完了カードは「確認」で非表示(端末間同期)。「すべて確認 (N)」で一括
 - スマホからの利用: Tailscale Serve でプロキシ(`tailscale serve --bg 9700`)し、`serve.trusted_hosts` に ts.net ホスト名を設定。serve 自体は 127.0.0.1 バインドのまま
-- Web ターミナル: `terminal.enabled` + `terminal.token` を設定(既定無効)。shells にオーケストレーター(claude)や PowerShell を登録できる([design-terminal.md](design-terminal.md))
+- Web ターミナル: `terminal.enabled` + `terminal.token` を設定(既定無効)。shells にオーケストレーター(claude)や PowerShell を登録できる
 
 ## 4. 知識(store)
 
-供給 4 経路([design-knowledge-v2.md](design-knowledge-v2.md)): ①`inject: always`(全文注入)②Request の knowledge 欄(`track new --knowledge` / `track knowledge T-x --add <name>`)③プロファイルの `knowledge_base` ④検索エンジン上位 K(契約全文をクエリに自動検索)。②〜④は目次+skill 配置のみ — 常に全文が要るものだけ always にする。
+供給 4 経路: ①`inject: always`(全文注入)②Request の knowledge 欄(`track new --knowledge` / `track knowledge T-x --add <name>`)③プロファイルの `knowledge_base` ④検索エンジン上位 K(契約全文をクエリに自動検索)。②〜④は目次+skill 配置のみ — 常に全文が要るものだけ always にする。
 
 - エントリは `~/.constellation/store` に Agent Skills 形式(SKILL.md)。書式検査: `know lint`。検索の手動確認: `know search --query "..." --project <p>`
 - run が何を注入されたかは run の manifest(経路・スコア・missing)で追跡できる
